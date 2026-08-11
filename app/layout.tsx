@@ -9,10 +9,19 @@ import {
 } from "@/app/fonts";
 import { CustomCursor } from "@/components/custom-cursor";
 import { SoundProvider } from "@/components/sound-context";
-import { SITE } from "@/lib/constants";
+import { SITE, SITE_URL } from "@/lib/constants";
 import "./globals.css";
 
+/** The nib mark, reused for share cards. Same assets the custom cursor uses. */
+const LOGO = {
+  dark: "/images/cursor-dark.png",
+  light: "/images/cursor-light.png",
+  width: 149,
+  height: 249,
+} as const;
+
 export const metadata: Metadata = {
+  metadataBase: new URL(SITE_URL),
   title: `${SITE.name} — ${SITE.tagline}`,
   description: SITE.description,
   icons: {
@@ -23,6 +32,22 @@ export const metadata: Metadata = {
     title: SITE.name,
     description: SITE.description,
     type: "website",
+    url: "/",
+    siteName: SITE.name,
+    images: [
+      {
+        url: LOGO.dark,
+        width: LOGO.width,
+        height: LOGO.height,
+        alt: `${SITE.name} logo`,
+      },
+    ],
+  },
+  twitter: {
+    card: "summary",
+    title: SITE.name,
+    description: SITE.description,
+    images: [LOGO.dark],
   },
 };
 
