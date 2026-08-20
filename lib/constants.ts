@@ -1,3 +1,4 @@
+export const SITE_URL = "https://www.writidian.com";
 export const APP_URL = "https://app.writidian.com";
 export const CONTACT_EMAIL = "info@writidian.com";
 
